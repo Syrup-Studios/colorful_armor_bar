@@ -1,3 +1,3 @@
-## 1.1.2
+## 1.1.3
 
-- Use the most frequent item texture color for armor bar fallbacks. (mode sampling)
+- Fix the armor bar moving up when health increases with Overflowing Bars installed
