@@ -84,7 +84,9 @@ tasks.processResources {
         "syrupLibrary" to project.property("deps.syrup_library"),
         "java" to "JAVA_$targetJavaVersion",
         "refmapLine" to "",
-        "mixinConfig" to if (modernHud) "" else "[[mixins]]\nconfig=\"${project.property("mod.id")}.mixins.json\""
+        "compatMixins" to "",
+        "mixinConfig" to ("[[mixins]]\nconfig=\"${project.property("mod.id")}.compat.json\"" +
+            if (modernHud) "" else "\n[[mixins]]\nconfig=\"${project.property("mod.id")}.mixins.json\"")
     )
     inputs.properties(props)
     filesMatching("META-INF/neoforge.mods.toml") { expand(props) }
@@ -96,6 +98,8 @@ tasks.processResources {
             expand(props)
         }
     }
+    val compatJava = "JAVA_$targetJavaVersion"
+    filesMatching("*.compat.json") { expand("java" to compatJava) }
     exclude("fabric.mod.json", "META-INF/mods.toml")
 }
 

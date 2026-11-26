@@ -6,6 +6,11 @@ plugins {
 
 val modernHud = stonecutter.eval(stonecutter.current.version, ">=1.21.11")
 val minecraftVersion = stonecutter.current.version
+val compatMixins = when {
+    stonecutter.eval(minecraftVersion, "<1.21") -> ",\n\t\t\"OverflowingBarsCompat\""
+    stonecutter.eval(minecraftVersion, "<1.21.11") -> ",\n\t\t\"OverflowingBarsModernCompat\""
+    else -> ""
+}
 val modVersion = property("mod.version") as String
 val fabricMinecraftRange = property("mod.fabric_mc_range").toString()
 val syrupLibraryVersion = "${property("deps.syrup_library")}+$minecraftVersion-fabric"
@@ -113,22 +118,26 @@ tasks.processResources {
 
     inputs.properties(props)
     exclude("META-INF/mods.toml", "META-INF/neoforge.mods.toml")
-    if (modernHud) {
-        filesMatching("fabric.mod.json") {
-            expand(props)
-            filter { line -> if (line.contains("\"mixins\": [")) "" else line }
-        }
-    } else {
-        filesMatching("fabric.mod.json") { expand(props) }
+    val fabricMixins = if (modernHud) "\"${project.property("mod.id")}.compat.json\""
+        else "\"${project.property("mod.id")}.mixins.json\""
+    inputs.property("fabricMixins", fabricMixins)
+    filesMatching("fabric.mod.json") {
+        expand(props)
+        filter { line -> if (line.contains("\"mixins\": [")) "\t\"mixins\": [$fabricMixins]," else line }
     }
     filesMatching("pack.mcmeta") { expand(props) }
+    val compatJava = "JAVA_$targetJavaVersion"
+    filesMatching("*.compat.json") { expand("java" to compatJava) }
 
     if (modernHud) {
         exclude("*.mixins.json")
     } else {
         val mixinJavaCompatibility = "JAVA_$targetJavaVersion"
+        val mixinEntries = compatMixins
+        inputs.property("compatMixins", mixinEntries)
         filesMatching("*.mixins.json") {
-            expand("java" to mixinJavaCompatibility, "refmapLine" to "")
+            expand("java" to mixinJavaCompatibility, "refmapLine" to "",
+                "compatMixins" to mixinEntries)
         }
     }
 }

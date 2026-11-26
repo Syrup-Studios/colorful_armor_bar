@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "net.syrupstudios.colorfularmorbar.compat",
+  "compatibilityLevel": "${java}",
+  "client": ["OverflowingBarsMixin"],
+  "injectors": {"defaultRequire": 1}
+}

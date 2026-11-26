@@ -1,5 +1,5 @@
 {
-	"mixins": ["${modId}.mixins.json"],
+	"mixins": ["${modId}.mixins.json", "${modId}.compat.json"],
 	"schemaVersion": 1,
 	"id": "${modId}",
 	"version": "${version}",

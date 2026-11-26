@@ -5,23 +5,29 @@ import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.entity.player.Player;
 import net.syrupstudios.colorfularmorbar.ArmorBarRenderer;
+//? if fabric && <1.21.11
+import net.syrupstudios.colorfularmorbar.ArmorRenderState;
 import org.spongepowered.asm.mixin.Mixin;
 //? if neoforge
 /*import org.spongepowered.asm.mixin.Shadow;*/
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+//? if fabric && <1.21
+/*import org.spongepowered.asm.mixin.injection.ModifyVariable;*/
+//? if fabric && <1.21
+/*import org.spongepowered.asm.mixin.Unique;*/
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Gui.class)
 public class InGameHudArmorMixin {
 
-    //? if >=1.21 {
-    @Redirect(method = "renderArmor", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;getArmorValue()I"))
+    //? if neoforge {
+    /*@Redirect(method = "renderArmor", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;getArmorValue()I"))
     private static int colorfulArmorBar$skipVanillaArmor(Player instance) {
         return 0;
     }
-    //?} else {
+    *///?} elif <1.21 {
     /*@Redirect(method = "renderPlayerHealth", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;getArmorValue()I"))
     private int colorfulArmorBar$skipVanillaArmor(Player instance) {
         return 0;
@@ -43,22 +49,43 @@ public class InGameHudArmorMixin {
             leftHeight += 10;
         }
     }
-    *///?} else {
-    @Inject(method = "renderPlayerHealth", at = @At("HEAD"))
-    private void colorfulArmorBar$renderVanillaArmor(GuiGraphics guiGraphics, CallbackInfo ci) {
-        Minecraft minecraft = Minecraft.getInstance();
-        Player player = minecraft.player;
-        if (player == null) {
-            return;
-        }
+    *///?} elif fabric && <1.21 {
+    /*@Unique private int colorfulArmorBar$armorTop;
+    @Unique private boolean colorfulArmorBar$hasArmorTop;
 
-        int top = guiGraphics.guiHeight() - 39;
-        int maxHealth = (int) Math.ceil(player.getMaxHealth());
-        int absorption = (int) Math.ceil(player.getAbsorptionAmount());
-        int healthRows = (int) Math.ceil((maxHealth + absorption) / 20.0);
-        int rowSpacing = Math.max(10 - (healthRows - 2), 3);
-        int armorTop = top - (healthRows - 1) * rowSpacing - 10;
-        ArmorBarRenderer.render(guiGraphics, armorTop);
+    @Inject(method = "renderPlayerHealth", at = @At("HEAD"))
+    private void colorfulArmorBar$beginArmorRender(GuiGraphics guiGraphics, CallbackInfo ci) {
+        ArmorRenderState.rendered = false;
+        colorfulArmorBar$hasArmorTop = false;
+    }
+
+    @ModifyVariable(method = "renderPlayerHealth", at = @At("STORE"), ordinal = 9)
+    private int colorfulArmorBar$recordArmorTop(int armorTop) {
+        colorfulArmorBar$armorTop = armorTop;
+        colorfulArmorBar$hasArmorTop = true;
+        return armorTop;
+    }
+
+    @Inject(method = "renderPlayerHealth", at = @At("TAIL"))
+    private void colorfulArmorBar$renderVanillaArmor(GuiGraphics guiGraphics, CallbackInfo ci) {
+        if (!ArmorRenderState.rendered && colorfulArmorBar$hasArmorTop) {
+            ArmorBarRenderer.render(guiGraphics, colorfulArmorBar$armorTop);
+        }
+    }
+    *///?} elif fabric && >=1.21 {
+    @Inject(method = "renderPlayerHealth", at = @At("TAIL"))
+    private void colorfulArmorBar$endArmorRender(GuiGraphics guiGraphics, CallbackInfo ci) {
+        ArmorRenderState.rendered = false;
+    }
+
+    @Inject(method = "renderArmor", at = @At("HEAD"), cancellable = true)
+    private static void colorfulArmorBar$renderVanillaArmor(GuiGraphics guiGraphics, Player player,
+                                                             int healthTop, int healthRows, int rowSpacing,
+                                                             int left, CallbackInfo ci) {
+        if (!ArmorRenderState.rendered) {
+            ArmorBarRenderer.render(guiGraphics, healthTop - (healthRows - 1) * rowSpacing - 10);
+        }
+        ci.cancel();
     }
     //?}
 }

@@ -4,7 +4,7 @@
 	${refmapLine}
 	"compatibilityLevel": "${java}",
 	"mixins": [
-		"InGameHudArmorMixin"
+		"InGameHudArmorMixin"${compatMixins}
 	],
 	"injectors": {
 		"defaultRequire": 1

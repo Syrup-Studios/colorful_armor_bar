@@ -77,6 +77,10 @@ tasks.withType<JavaCompile>().configureEach {
     options.release.set(targetJavaVersion)
 }
 
+tasks.jar {
+    manifest.attributes["MixinConfigs"] = "colorful_armor_bar.compat.json"
+}
+
 tasks.processResources {
     val props = mapOf(
         "version" to modVersion,
@@ -93,6 +97,8 @@ tasks.processResources {
     inputs.properties(props)
     filesMatching("META-INF/mods.toml") { expand(props) }
     filesMatching("pack.mcmeta") { expand(props) }
+    val compatJava = "JAVA_$targetJavaVersion"
+    filesMatching("*.compat.json") { expand("java" to compatJava) }
     exclude("fabric.mod.json", "META-INF/neoforge.mods.toml", "*.mixins.json")
 }
 
