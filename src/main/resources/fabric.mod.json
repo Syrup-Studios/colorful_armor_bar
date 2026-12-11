@@ -1,5 +1,4 @@
 {
-	"mixins": ["${modId}.mixins.json", "${modId}.compat.json"],
 	"schemaVersion": 1,
 	"id": "${modId}",
 	"version": "${version}",
@@ -16,15 +15,11 @@
 	"license": "${license}",
 	"icon": "assets/${modId}/icon.png",
 	"environment": "client",
-	"entrypoints": {
-		"client": [
-			"net.syrupstudios.colorfularmorbar.loaders.fabric.FabricEntrypoint"
-		]
-	},
 	"depends": {
-		"fabricloader": ">=${fl}",
-		"minecraft": "${mc}",
-		"fabric-api": ">=${fapi}",
-		"syrup_library": ">=${syrupLibrary}"
+		"fabricloader": ">=0.15.0",
+		"minecraft": ">=1.20",
+		"java": ">=17",
+		"fabric-api": "*",
+		"syrup_library": ">=${syrupLibraryVersion}"
 	}
 }

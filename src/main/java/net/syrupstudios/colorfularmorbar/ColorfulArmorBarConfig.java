@@ -11,7 +11,7 @@ public final class ColorfulArmorBarConfig {
 
     public static final ConfigValue<Boolean> GROUP_MATCHING_ARMOR = SPEC.bool(
             "group_matching_armor",
-            false,
+            true,
             "Combine armor with the same icon, glint state, and trim appearance; show the largest group first.");
     public static final ConfigValue<Boolean> ARMOR_ICON_ANIMATION = SPEC.bool(
             "armor_icon_animation", true, "Animate armor icon changes with a wipe.");

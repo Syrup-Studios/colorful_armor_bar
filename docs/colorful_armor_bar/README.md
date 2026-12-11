@@ -11,11 +11,11 @@ The visual idea is inspired by [*Detail Armor Bar*](https://modrinth.com/mod/det
 
 The client config is stored in `config/colorful_armor_bar.json5`.
 
-Set `group_matching_armor` to `true` to combine armor pieces with the same
-icon, enchantment glint state, and trim appearance into one continuous
-section. The group with the most armor points is shown first. Equal groups keep
-their worn-slot order. The default value is `false`, which keeps the armor bar
-in worn-slot order.
+`group_matching_armor` combines armor pieces with the same icon, enchantment
+glint state, and trim appearance into one continuous section. The group with
+the most armor points is shown first. Equal groups keep their worn-slot order.
+The default value is `true`. Set it to `false` to show the armor bar in
+worn-slot order.
 
 The following effects are enabled by default:
 

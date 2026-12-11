@@ -1,34 +1,25 @@
 modLoader="javafml"
-loaderVersion="[4,)"
+loaderVersion="[1,)"
 license="${license}"
 
 [[mods]]
 modId="${modId}"
 version="${version}"
 displayName="${modName}"
+displayTest="IGNORE_ALL_VERSION"
 authors="${authors}"
 description='''${modDescription}'''
-displayTest="IGNORE_SERVER_VERSION"
-
-${mixinConfig}
-
-[[dependencies.${modId}]]
-modId="neoforge"
-type="required"
-versionRange="[${neoforge},)"
-ordering="NONE"
-side="CLIENT"
 
 [[dependencies.${modId}]]
 modId="minecraft"
 type="required"
-versionRange="${mc}"
+versionRange="[1.20.1,)"
 ordering="NONE"
 side="CLIENT"
 
 [[dependencies.${modId}]]
 modId="syrup_library"
 type="required"
-versionRange="[${syrupLibrary},)"
+versionRange="[${syrupLibraryVersion},)"
 ordering="AFTER"
 side="CLIENT"
