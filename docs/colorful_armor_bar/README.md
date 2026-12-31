@@ -17,6 +17,10 @@ the most armor points is shown first. Equal groups keep their worn-slot order.
 The default value is `true`. Set it to `false` to show the armor bar in
 worn-slot order.
 
+`split_matching_armor` shows a black line where two armor pieces with the same
+look share one icon, for example diamond boots and diamond leggings. The
+default value is `false`. Pieces that look different always have this line.
+
 The following effects are enabled by default:
 
 | Key | Default | Effect |

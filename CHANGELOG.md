@@ -1,10 +1,5 @@
-## 2.0.0
+## 2.0.1
 
-- One jar for all supported Minecraft versions and loaders.
-- Requires Syrup Library 0.8.0 or newer.
-- Syrup Library now provides Minecraft version support.
-- Grouping of matching armor (`group_matching_armor`) is now on by default.
-
-## 1.1.3
-
-- Fix the armor bar moving up when health increases with Overflowing Bars installed
+- Fixed the black line inside armor icons when both halves show the same armor.
+- Added the `split_matching_armor` option to show this line again. It is off by default.
+- Fixed armor with different trim patterns that share one icon mark. This armor now counts as matching armor.

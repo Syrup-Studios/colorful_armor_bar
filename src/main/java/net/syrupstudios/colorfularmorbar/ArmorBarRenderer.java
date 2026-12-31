@@ -201,10 +201,14 @@ public final class ArmorBarRenderer {
         } else if (leftPoint != null && rightPoint == null) {
             blitPoint(gui, leftPoint, x, y, 9, 9, glintSegments, clipStart, clipEnd);
         } else {
+            boolean split = leftPoint != null && rightPoint != null
+                    && (ColorfulArmorBarConfig.SPLIT_MATCHING_ARMOR.get()
+                    || !leftPoint.visualKey().equals(rightPoint.visualKey()));
             if (leftPoint != null) {
-                blitPoint(gui, leftPoint, x, y, 0, 4, glintSegments, clipStart, clipEnd);
+                // Without the line, the left half also covers the middle column.
+                blitPoint(gui, leftPoint, x, y, 0, split ? 4 : 5, glintSegments, clipStart, clipEnd);
             }
-            if (leftPoint != null && rightPoint != null) {
+            if (split) {
                 for (int row = 0; row < 9; row++) {
                     if (leftPoint.alphaMask()[row * 18 + 4] || rightPoint.alphaMask()[row * 18 + 4]) {
                         gui.fill(x + 4, y + row, x + 5, y + row + 1, 0xFF000000);

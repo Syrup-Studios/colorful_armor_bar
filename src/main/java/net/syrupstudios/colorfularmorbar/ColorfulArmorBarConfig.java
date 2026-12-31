@@ -13,6 +13,10 @@ public final class ColorfulArmorBarConfig {
             "group_matching_armor",
             true,
             "Combine armor with the same icon, glint state, and trim appearance; show the largest group first.");
+    public static final ConfigValue<Boolean> SPLIT_MATCHING_ARMOR = SPEC.bool(
+            "split_matching_armor",
+            false,
+            "Show a black line between armor pieces that look the same. Different armor always has the line.");
     public static final ConfigValue<Boolean> ARMOR_ICON_ANIMATION = SPEC.bool(
             "armor_icon_animation", true, "Animate armor icon changes with a wipe.");
     public static final ConfigValue<Boolean> DAMAGE_PULSE = SPEC.bool(

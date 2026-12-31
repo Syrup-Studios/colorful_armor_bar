@@ -222,8 +222,9 @@ public final class ArmorBarRegistry {
                 : SyrupResources.exists(CUSTOM_TRIM_TEXTURE)
                         ? CUSTOM_TRIM_TEXTURE
                         : VANILLA_TRIM_TEXTURE;
-        boolean[] mask = loadAlphaMask(
-                texture, TRIM_ICON_SIZE, TRIM_ICON_SIZE, EMPTY_TRIM_ALPHA_MASK);
+        // Patterns with the same fallback texture share one mask, so their armor points compare as equal.
+        boolean[] mask = TRIM_ALPHA_MASK_CACHE.computeIfAbsent(texture, key -> loadAlphaMask(
+                key, TRIM_ICON_SIZE, TRIM_ICON_SIZE, EMPTY_TRIM_ALPHA_MASK));
         TRIM_ALPHA_MASK_CACHE.put(patternTexture, mask);
         return mask;
     }
